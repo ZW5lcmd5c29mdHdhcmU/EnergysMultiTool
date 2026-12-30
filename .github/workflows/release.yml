@@ -1,0 +1,60 @@
+name: Build & Release
+
+# Runs in the PUBLIC repo (unlimited free Actions), but builds from the PRIVATE
+# source repo — the source is pulled onto the runner only for the build and
+# never becomes public. The finished, obfuscated installer is published here.
+#
+# To release: Actions tab -> "Build & Release" -> Run workflow.
+# (Make sure package.json's "version" in the source repo matches.)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (e.g. 1.6.0) — must match package.json in the source repo'
+        required: true
+        default: '1.6.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout private source
+        uses: actions/checkout@v4
+        with:
+          repository: ZW5lcmd5c29mdHdhcmU/EnergysMultiTool-src
+          token: ${{ secrets.RELEASE_TOKEN }}
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build renderer
+        run: npm run build:renderer
+
+      - name: Obfuscate renderer bundle
+        run: npm run obfuscate
+
+      - name: Build Studio plugin
+        run: npm run build:plugin
+
+      - name: Build installer & publish release
+        run: npx electron-builder --win nsis --publish always
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+
+      - name: Attach Studio plugin to the release
+        shell: bash
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          gh release upload "v${VER}" dist/*.rbxmx --repo ZW5lcmd5c29mdHdhcmU/EnergysMultiTool --clobber
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
