@@ -6,9 +6,9 @@
 
 [![release](https://img.shields.io/github/v/release/ZW5lcmd5c29mdHdhcmU/EnergysMultiTool?style=flat&label=release&color=4c1)](../../releases/latest)
 [![downloads](https://img.shields.io/github/downloads/ZW5lcmd5c29mdHdhcmU/EnergysMultiTool/total?style=flat&label=downloads&color=007ec6)](../../releases)
-[![license](https://img.shields.io/github/license/ZW5lcmd5c29mdHdhcmU/EnergysMultiTool?style=flat&color=97ca00)](LICENSE)
+![license](https://img.shields.io/badge/license-proprietary-informational?style=flat)
 ![platform](https://img.shields.io/badge/platform-Windows-555?style=flat)
-[![discord](https://img.shields.io/discord/1253897488663056394?style=flat&label=discord&color=5865F2&logo=discord&logoColor=white)](https://discord.com/invite/JVBN8wm98H)
+[![discord](https://img.shields.io/badge/discord-join-5865F2?style=flat&logo=discord&logoColor=white)](https://discord.com/invite/JVBN8wm98H)
 
 </div>
 
